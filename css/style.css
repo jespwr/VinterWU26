@@ -1,10 +1,12 @@
 * {
     font-family: Garamond, serif;
+    box-sizing: border-box;
 }
 
 :root {
     --main: #1C444C;
-    --sec: #497680;
+    --interface: #BEDFE6;
+    --card: #89ACC1;
 }
 
 a {
@@ -15,7 +17,6 @@ body {
     margin:0;
     font-size:1.2rem;
     overflow-x:hidden;
-    background-color: var(--sec);
 }
 
 .wrapper {
@@ -23,16 +24,13 @@ body {
     height:auto;
     min-height: 100vh;
     min-width:100vw;
-    background-image: linear-gradient(
-        to bottom,
-        var(--main),
-        var(--sec)
-    );
-    grid-template-rows: 15vh 0.5fr 10fr 50fr 1fr auto;
+    background-color: var(--main);
+    grid-template-rows: 15vh 3fr 20fr 3fr 82fr 1fr auto;
     grid-template-areas:
     'hd'
     '-'
     'in'
+    '0'
     'it'
     '.'
     'ft'
@@ -58,34 +56,33 @@ header {
 
 .hej {
     grid-area:logo;
-    background-color:honeydew;
+    background-color:var(--interface);
     text-align: center; 
     height:45%;
 }
 
 .title {
     grid-area:title;   
-    background-color:honeydew;
+    background-color:var(--interface);
     height:45%;
     align-items: center;
 }
 
 nav {
-    background-color:honeydew;
+    background-color:var(--interface);
     align-self: center;
     grid-area:nav;
     display:grid;
     height:45%;
     grid-template-areas:
-    'red1 red2 red3 link'
+    'red1 red2 red3'
 }
 
 .red1 { grid-area: red1; }
 .red2 { grid-area: red2; }
 .red3 { grid-area: red3; }
-.link { grid-area: link; }
 
-.link, .red1, .red2, .red3 {
+.red1, .red2, .red3 {
     display:flex;
     justify-content: center;
     align-items: center;
@@ -93,7 +90,7 @@ nav {
     transition: 0.5s ease;
 }
 
-.link:hover, .red1:hover, .red2:hover, .red3:hover {
+.red1:hover, .red2:hover, .red3:hover, .link:hover, .om-oss:hover {
     transform:scale(1.1);
 }
 
@@ -108,7 +105,7 @@ nav {
 
 .txt {
     grid-area: txt;
-    background-color: honeydew;
+    background-color: var(--interface);
     padding-left: 1rem;
     padding-right: 1rem;
     border-radius: 20px 0px 0px 20px;
@@ -134,40 +131,81 @@ h3 {
 .items {
     display:grid;
     grid-area:it;
-    grid-template-rows:repeat(3, minmax(200px, 0.9fr));
+    grid-template-rows:repeat(3, minmax(100px, 0.5fr));
     row-gap: 1rem;
     min-height: 0;
-    grid-template-areas:
-    'stuff1'
-    'stuff2'
-    'stuff3'
-
 }
 
-#stuff1 {
-    grid-area:stuff1;
-    background-color:cornflowerblue;
-}
-
-#stuff2 {
-    grid-area:stuff2;
-    background-color:aquamarine;
-}
-
-#stuff3 {
-    grid-area:stuff3;
-    background-color:brown;
-}
-
-.mountain {
-    object-fit: cover;
-    overflow:hidden;
-    height:100%;
+#stuff1, #stuff2, #stuff3 {
+    background-color: var(--interface);
     width:100%;
+    border-radius: 20px;
+    padding:1rem;
+}
+
+#stuff1 h2, #stuff2 h2, #stuff3 h2 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+.klock-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+}
+
+.klocka {
+    flex: 0 0 15rem;
+    margin:1rem;
+    padding:10px 10px 0px;
+    border-radius: 0.5rem;
+    background-color: var(--card);
+}
+
+.klocka img {
+    width: 100%;
+    object-fit: fill;
+    border-radius: 0.5rem;
+    display:block;
+}
+
+.klocka h3 {
+    font-size: 2rem;
+    margin: auto;
+    transform: translateY(80%)
 }
 
 footer {
     grid-area:ft;
-    background-color:dimgrey;
-    min-height:80px;
+    display:grid;
+    background-color:var(--interface);
+    min-height:30px;
+    border-radius: 20px 20px 0 0 ;
+    grid-template-columns: 80% 10% 10%;
+    grid-template-areas:
+    'ftx om lnk'
+}
+
+.link { grid-area: lnk; }
+.om-oss { grid-area: om; }
+
+.link, .om-oss {
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.5s ease;
+}
+
+.footer-text {
+    grid-area:ftx;
+    font-size:1rem;
+    padding-left: 20px;
+}
+
+.om-oss, .link {
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 50px;
 }
