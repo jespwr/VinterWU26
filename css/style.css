@@ -6,7 +6,7 @@
 :root {
     --main: #1C444C;
     --interface: #BEDFE6;
-    --card: #89ACC1;
+    --sec: #89ACC1;
 }
 
 a {
@@ -25,7 +25,7 @@ body {
     min-height: 100vh;
     min-width:100vw;
     background-color: var(--main);
-    grid-template-rows: 15vh 3fr 20fr 3fr 82fr 1fr auto;
+    grid-template-rows: 15vh 1fr 20fr 3fr 85fr 1fr auto;
     grid-template-areas:
     'hd'
     '-'
@@ -160,7 +160,7 @@ h3 {
     margin:1rem;
     padding:10px 10px 0px;
     border-radius: 0.5rem;
-    background-color: var(--card);
+    background-color: var(--sec);
 }
 
 .klocka img {
@@ -208,4 +208,113 @@ footer {
     align-items: center;
     justify-content: center;
     padding-right: 50px;
+}
+
+/* Cards-sida!!! */
+
+.wrapper2 {
+    display:grid;
+    height:auto;
+    min-height: 100vh;
+    min-width:100vw;
+    background-color: var(--main);
+    grid-template-rows: 15vh 1fr auto;
+    grid-template-areas:
+    'hd'
+    'cd'
+    'ft'
+}
+
+.big-container {
+    padding:1rem;
+    display:grid;
+    gap: 2rem;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas: 
+    'cards1'
+    'cards2'
+}
+
+.top-container, .low-container {
+    display:flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    filter: drop-shadow(0 0 0.5rem var(--interface));
+    background-color: var(--sec);
+    border-radius: 2rem;
+    border: 5px solid black;
+}
+
+.card {
+    background: var(--interface);
+    width: 270px;
+    margin:5px;
+    border: solid black;
+    border-radius: 20px;
+}
+
+.card-image {
+    height: 150px;
+    margin-bottom: 15px;
+    background-size:cover;
+    border-radius: 15px 15px 0 0;
+}
+
+.car-1 {
+    background-image: url(../img/verity.png);
+    background-size: cover;
+    
+}
+
+.car-2 {
+    background-image: url(../img/cube.png);
+    background-size:cover;
+}
+
+.car-3 {
+    background-image: url(../img/something.png);
+    background-size: cover;
+}
+
+.car-4 {
+    background-image: url(../img/udas.png);
+    background-size: cover;
+}
+
+.car-5 {
+    background-image: url(../img/nature1.webp);
+    background-size: cover;
+    
+}
+
+.car-6 {
+    background-image: url(../img/nature2.webp);
+    background-size:cover;
+}
+
+.car-7 {
+    background-image: url(../img/nature3.webp);
+    background-size: cover;
+}
+
+.car-8 {
+    background-image: url(../img/nature4.webp);
+    background-size: cover;
+}
+
+.card p, .card h2 {
+    padding:10px;
+}
+
+/*.card a {
+    padding: 15px 20px;
+    display:block;
+    text-align: center;
+    margin:20px 50px;
+    text-decoration:line-through;
+}*/
+
+.card:hover {
+    transform:scale(1.02);
+    transition: 0.5s ease;
 }
